@@ -1,11 +1,296 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-HK">
 <head>
     <meta charset="UTF-8">
-    <title>GitHub Pages Test</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Terry's Streaming Hub - 精選線上影視平台導航，快速搜尋並前往各影視站點。">
+    <title>Terry's Streaming Hub - 線上影視導航</title>
+    <!-- 引入 Tailwind CSS CDN（開發用；正式環境建議改為編譯版） -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        darkbg: '#0f172a',
+                        cardbg: '#1e293b',
+                        cardhover: '#334155',
+                        accent: '#3b82f6'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap');
+        body { font-family: 'Noto Sans TC', sans-serif; }
+    </style>
 </head>
-<body>
-    <h1>Hello World!</h1>
-    <p>GitHub Pages is working successfully!</p>
+<body class="bg-darkbg text-slate-100 min-h-screen flex flex-col justify-between selection:bg-blue-500 selection:text-white">
+
+    <!-- 頂部導航欄 -->
+    <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center space-x-3">
+                <span class="text-2xl">🎬</span>
+                <h1 class="text-xl font-bold tracking-wider bg-gradient-to-r from-blue-400 to-indigo-400 bg-clip-text text-transparent">
+                    Terry's Online Streaming Hub
+                </h1>
+            </div>
+            <!-- 即時搜尋輸入框 -->
+            <div class="w-full sm:w-72">
+                <input type="text" id="searchInput" placeholder="快速搜尋站點名稱或關鍵字..." 
+                    class="w-full bg-slate-800 border border-slate-700 text-sm rounded-lg px-4 py-2 focus:outline-none focus:border-blue-500 transition"
+                    autocomplete="off">
+            </div>
+        </div>
+    </header>
+
+    <!-- 主要內容區 -->
+    <main class="max-w-7xl mx-auto px-4 py-8 flex-grow w-full">
+        
+        <!-- 說明橫幅 -->
+        <div class="mb-8 p-4 rounded-xl bg-gradient-to-r from-blue-900/40 to-slate-900 border border-blue-800/50 text-slate-300 text-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+            <span>💡 提示：點擊卡片即可直接前往對應的線上影視平台。</span>
+            <span id="siteCount" class="bg-blue-600/30 text-blue-400 px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap">
+                載入中...
+            </span>
+        </div>
+
+        <!-- 站點網格容器 -->
+        <div id="sitesGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+            
+            <!-- 1. 蛋蛋魔法 / 艾旦影視 -->
+            <a href="https://ddmf.net/" target="_blank" rel="noopener noreferrer" 
+               class="site-card group bg-cardbg border border-slate-800 rounded-xl p-5 hover:border-blue-500/50 hover:bg-cardhover transition-all duration-300 flex flex-col justify-between shadow-lg hover:shadow-blue-500/10" 
+               data-name="蛋蛋魔法影視 艾旦影視 海外福利影院">
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-medium px-2.5 py-1 bg-purple-500/20 text-purple-300 rounded-md">綜合影視</span>
+                        <span class="text-slate-500 group-hover:text-blue-400 transition">↗</span>
+                    </div>
+                    <h3 class="font-bold text-base text-slate-100 group-hover:text-blue-400 transition mb-1">蛋蛋魔法影視 / 艾旦影視</h3>
+                    <p class="text-xs text-slate-400 line-clamp-2">海外福利影院、海外華人線上免費影院。</p>
+                </div>
+                <span class="mt-4 text-[11px] text-slate-500 truncate">https://ddmf.net/</span>
+            </a>
+
+            <!-- 2. 青空次元 -->
+            <a href="https://www.sorani.net/" target="_blank" rel="noopener noreferrer" 
+               class="site-card group bg-cardbg border border-slate-800 rounded-xl p-5 hover:border-blue-500/50 hover:bg-cardhover transition-all duration-300 flex flex-col justify-between shadow-lg hover:shadow-blue-500/10" 
+               data-name="青空次元 悠于青空之上 動漫">
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-medium px-2.5 py-1 bg-pink-500/20 text-pink-300 rounded-md">次元動漫</span>
+                        <span class="text-slate-500 group-hover:text-blue-400 transition">↗</span>
+                    </div>
+                    <h3 class="font-bold text-base text-slate-100 group-hover:text-blue-400 transition mb-1">青空次元</h3>
+                    <p class="text-xs text-slate-400 line-clamp-2">悠於青空之上～專屬次元動漫天地。</p>
+                </div>
+                <span class="mt-4 text-[11px] text-slate-500 truncate">https://www.sorani.net/</span>
+            </a>
+
+            <!-- 3. APP影院 -->
+            <a href="https://www.appmovie.art/" target="_blank" rel="noopener noreferrer" 
+               class="site-card group bg-cardbg border border-slate-800 rounded-xl p-5 hover:border-blue-500/50 hover:bg-cardhover transition-all duration-300 flex flex-col justify-between shadow-lg hover:shadow-blue-500/10" 
+               data-name="APP影院 全網最全視頻庫">
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-medium px-2.5 py-1 bg-blue-500/20 text-blue-300 rounded-md">全網視頻</span>
+                        <span class="text-slate-500 group-hover:text-blue-400 transition">↗</span>
+                    </div>
+                    <h3 class="font-bold text-base text-slate-100 group-hover:text-blue-400 transition mb-1">APP影院</h3>
+                    <p class="text-xs text-slate-400 line-clamp-2">全網最全視頻庫，海量影視線上看。</p>
+                </div>
+                <span class="mt-4 text-[11px] text-slate-500 truncate">https://www.appmovie.art/</span>
+            </a>
+
+            <!-- 4. 泥視頻 -->
+            <a href="https://www.nivod.vip/" target="_blank" rel="noopener noreferrer" 
+               class="site-card group bg-cardbg border border-slate-800 rounded-xl p-5 hover:border-blue-500/50 hover:bg-cardhover transition-all duration-300 flex flex-col justify-between shadow-lg hover:shadow-blue-500/10" 
+               data-name="泥視頻 海外華人在線影院 nivod">
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-medium px-2.5 py-1 bg-emerald-500/20 text-emerald-300 rounded-md">熱門推薦</span>
+                        <span class="text-slate-500 group-hover:text-blue-400 transition">↗</span>
+                    </div>
+                    <h3 class="font-bold text-base text-slate-100 group-hover:text-blue-400 transition mb-1">泥視頻 (Nivod)</h3>
+                    <p class="text-xs text-slate-400 line-clamp-2">海外華人熱門線上影院，畫質流暢穩定。</p>
+                </div>
+                <span class="mt-4 text-[11px] text-slate-500 truncate">https://www.nivod.vip/</span>
+            </a>
+
+            <!-- 5. PPnix -->
+            <a href="https://www.ppnix.com/cn/" target="_blank" rel="noopener noreferrer" 
+               class="site-card group bg-cardbg border border-slate-800 rounded-xl p-5 hover:border-blue-500/50 hover:bg-cardhover transition-all duration-300 flex flex-col justify-between shadow-lg hover:shadow-blue-500/10" 
+               data-name="PPnix 線上觀看電影 線上觀看電視劇">
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-medium px-2.5 py-1 bg-blue-500/20 text-blue-300 rounded-md">影視綜藝</span>
+                        <span class="text-slate-500 group-hover:text-blue-400 transition">↗</span>
+                    </div>
+                    <h3 class="font-bold text-base text-slate-100 group-hover:text-blue-400 transition mb-1">PPnix</h3>
+                    <p class="text-xs text-slate-400 line-clamp-2">線上觀看電影、線上觀看熱門電視劇。</p>
+                </div>
+                <span class="mt-4 text-[11px] text-slate-500 truncate">https://www.ppnix.com/cn/</span>
+            </a>
+
+            <!-- 6. 白嫖者聯盟 -->
+            <a href="https://www.tdgo.shop/" target="_blank" rel="noopener noreferrer" 
+               class="site-card group bg-cardbg border border-slate-800 rounded-xl p-5 hover:border-blue-500/50 hover:bg-cardhover transition-all duration-300 flex flex-col justify-between shadow-lg hover:shadow-blue-500/10" 
+               data-name="白嫖者聯盟 baipiaozhe AI影視搜索與內容發現">
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-medium px-2.5 py-1 bg-amber-500/20 text-amber-300 rounded-md">AI 搜索</span>
+                        <span class="text-slate-500 group-hover:text-blue-400 transition">↗</span>
+                    </div>
+                    <h3 class="font-bold text-base text-slate-100 group-hover:text-blue-400 transition mb-1">白嫖者聯盟</h3>
+                    <p class="text-xs text-slate-400 line-clamp-2">AI 影視搜索與內容發現平台。</p>
+                </div>
+                <span class="mt-4 text-[11px] text-slate-500 truncate">https://www.tdgo.shop/</span>
+            </a>
+
+            <!-- 7. 愛電影 -->
+            <a href="https://m.kuhh4jo.com/" target="_blank" rel="noopener noreferrer" 
+               class="site-card group bg-cardbg border border-slate-800 rounded-xl p-5 hover:border-blue-500/50 hover:bg-cardhover transition-all duration-300 flex flex-col justify-between shadow-lg hover:shadow-blue-500/10" 
+               data-name="愛電影 免費線上播放 高清全集 電影網站">
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-medium px-2.5 py-1 bg-blue-500/20 text-blue-300 rounded-md">手機移動端</span>
+                        <span class="text-slate-500 group-hover:text-blue-400 transition">↗</span>
+                    </div>
+                    <h3 class="font-bold text-base text-slate-100 group-hover:text-blue-400 transition mb-1">愛電影</h3>
+                    <p class="text-xs text-slate-400 line-clamp-2">免費線上播放、高清全集影視網站。</p>
+                </div>
+                <span class="mt-4 text-[11px] text-slate-500 truncate">https://m.kuhh4jo.com/</span>
+            </a>
+
+            <!-- 8. 光速影視 -->
+            <a href="https://www.yingshiso.link/" target="_blank" rel="noopener noreferrer" 
+               class="site-card group bg-cardbg border border-slate-800 rounded-xl p-5 hover:border-blue-500/50 hover:bg-cardhover transition-all duration-300 flex flex-col justify-between shadow-lg hover:shadow-blue-500/10" 
+               data-name="光速影視">
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-medium px-2.5 py-1 bg-indigo-500/20 text-indigo-300 rounded-md">極速播放</span>
+                        <span class="text-slate-500 group-hover:text-blue-400 transition">↗</span>
+                    </div>
+                    <h3 class="font-bold text-base text-slate-100 group-hover:text-blue-400 transition mb-1">光速影視</h3>
+                    <p class="text-xs text-slate-400 line-clamp-2">加載迅速、介面簡潔的追劇好去處。</p>
+                </div>
+                <span class="mt-4 text-[11px] text-slate-500 truncate">https://www.yingshiso.link/</span>
+            </a>
+
+            <!-- 9. 布布追劇 -->
+            <a href="https://bubuzhuiju.com/" target="_blank" rel="noopener noreferrer" 
+               class="site-card group bg-cardbg border border-slate-800 rounded-xl p-5 hover:border-blue-500/50 hover:bg-cardhover transition-all duration-300 flex flex-col justify-between shadow-lg hover:shadow-blue-500/10" 
+               data-name="布布追劇 官方地址發布頁">
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-medium px-2.5 py-1 bg-cyan-500/20 text-cyan-300 rounded-md">導航發布頁</span>
+                        <span class="text-slate-500 group-hover:text-blue-400 transition">↗</span>
+                    </div>
+                    <h3 class="font-bold text-base text-slate-100 group-hover:text-blue-400 transition mb-1">布布追劇</h3>
+                    <p class="text-xs text-slate-400 line-clamp-2">官方最新地址發布頁，永不迷路。</p>
+                </div>
+                <span class="mt-4 text-[11px] text-slate-500 truncate">https://bubuzhuiju.com/</span>
+            </a>
+
+            <!-- 10. 獨播庫 -->
+            <a href="https://www.dbku.tv/" target="_blank" rel="noopener noreferrer" 
+               class="site-card group bg-cardbg border border-slate-800 rounded-xl p-5 hover:border-blue-500/50 hover:bg-cardhover transition-all duration-300 flex flex-col justify-between shadow-lg hover:shadow-blue-500/10" 
+               data-name="獨播庫 dbku">
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-medium px-2.5 py-1 bg-emerald-500/20 text-emerald-300 rounded-md">熱門推薦</span>
+                        <span class="text-slate-500 group-hover:text-blue-400 transition">↗</span>
+                    </div>
+                    <h3 class="font-bold text-base text-slate-100 group-hover:text-blue-400 transition mb-1">獨播庫</h3>
+                    <p class="text-xs text-slate-400 line-clamp-2">穩定更新、熱門劇集齊全的優質平台。</p>
+                </div>
+                <span class="mt-4 text-[11px] text-slate-500 truncate">https://www.dbku.tv/</span>
+            </a>
+
+            <!-- 11. 奈菲影視 -->
+            <a href="https://www.nfyingshi.com/" target="_blank" rel="noopener noreferrer" 
+               class="site-card group bg-cardbg border border-slate-800 rounded-xl p-5 hover:border-blue-500/50 hover:bg-cardhover transition-all duration-300 flex flex-col justify-between shadow-lg hover:shadow-blue-500/10" 
+               data-name="奈菲影視 奈飛影視 nfyingshi 如果生活很無趣">
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-medium px-2.5 py-1 bg-red-500/20 text-red-300 rounded-md">Netflix風格</span>
+                        <span class="text-slate-500 group-hover:text-blue-400 transition">↗</span>
+                    </div>
+                    <h3 class="font-bold text-base text-slate-100 group-hover:text-blue-400 transition mb-1">奈菲影視 (奈飛)</h3>
+                    <p class="text-xs text-slate-400 line-clamp-2">如果生活很無趣，但至少我可以陪你看劇。</p>
+                </div>
+                <span class="mt-4 text-[11px] text-slate-500 truncate">https://www.nfyingshi.com/</span>
+            </a>
+
+        </div>
+
+        <!-- 搜尋無結果提示 -->
+        <div id="noResult" class="hidden text-center py-16 text-slate-500">
+            <p class="text-lg">沒有找到符合的影視站點 🥲</p>
+            <p class="text-sm mt-2 text-slate-600">試試其他關鍵字，或清空搜尋框查看全部站點</p>
+        </div>
+
+    </main>
+
+    <!-- 頁尾 -->
+    <footer class="border-t border-slate-800 bg-slate-900 py-6 text-center text-xs text-slate-500">
+        <p>Design for Streaming Lovers &bull; Built with Tailwind CSS</p>
+    </footer>
+
+    <!-- 即時過濾 Script -->
+    <script>
+        const searchInput = document.getElementById('searchInput');
+        const siteCards = document.querySelectorAll('.site-card');
+        const noResult = document.getElementById('noResult');
+        const siteCount = document.getElementById('siteCount');
+        const totalSites = siteCards.length;
+
+        // 更新站點數量顯示
+        function updateCount(visible) {
+            if (visible === totalSites) {
+                siteCount.textContent = `共收錄 ${totalSites} 個站點`;
+            } else {
+                siteCount.textContent = `目前顯示 ${visible} / ${totalSites} 個站點`;
+            }
+        }
+
+        // 初始化
+        updateCount(totalSites);
+
+        searchInput.addEventListener('input', (e) => {
+            const term = e.target.value.toLowerCase().trim();
+            let visibleCount = 0;
+
+            siteCards.forEach(card => {
+                const keywords = (card.getAttribute('data-name') || '').toLowerCase();
+                const title = (card.querySelector('h3')?.textContent || '').toLowerCase();
+                const desc = (card.querySelector('p')?.textContent || '').toLowerCase();
+
+                const matched = !term || 
+                    keywords.includes(term) || 
+                    title.includes(term) || 
+                    desc.includes(term);
+
+                if (matched) {
+                    card.style.display = 'flex';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            updateCount(visibleCount);
+
+            if (visibleCount === 0) {
+                noResult.classList.remove('hidden');
+            } else {
+                noResult.classList.add('hidden');
+            }
+        });
+    </script>
 </body>
 </html>
